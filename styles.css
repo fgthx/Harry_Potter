@@ -1,0 +1,496 @@
+:root {
+    --gryffindor-red: #cf4d44;
+    --gryffindor-gold: #fff;
+    --slytherin-green: #045b4d;
+    --slytherin-silver: #fff;
+    --ravenclaw-blue: #1e53a2;
+    --ravenclaw-bronze: #fff;
+    --hufflepuff-yellow: #e2a23a;
+    --hufflepuff-black: #fff;
+}
+
+/* Importar la fuente The Seasons */
+@import url('https://fonts.cdnfonts.com/css/the-seasons');
+
+body {
+    font-family: 'The Seasons', 'Georgia', serif;
+    background-color: #0a0a0a;
+    color: #e0e0e0;
+    scroll-behavior: smooth;
+}
+
+/* Sección principal con Hogwarts */
+.hogwarts-section {
+    min-height: 100vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                url('salas/hogwards.avif');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    position: relative;
+}
+
+.houses-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    max-width: 1200px;
+}
+
+.house-card {
+    width: 200px;
+    height: 250px;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.house-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.house-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Botón oculto */
+.hidden-button {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid #ccc;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #ccc;
+}
+
+.hidden-button:hover {
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    transform: scale(1.1);
+}
+
+/* Sección de organizaciones externas (inicialmente oculta) */
+.external-section {
+    min-height: 100vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), 
+                url('salas/hogwarts_destacada.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.external-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    max-width: 1200px;
+}
+
+.external-card {
+    width: 200px;
+    height: 250px;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.external-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.external-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Secciones de información */
+.info-section {
+    min-height: 100vh;
+    padding: 4rem 2rem;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+}
+
+.info-container {
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 15px;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.info-logo {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.info-logo img {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 10px;
+}
+
+.info-content {
+    flex: 2;
+    min-width: 300px;
+    /* Nuevo diseño de dos columnas */
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.info-title {
+    font-size: 3rem; /* Aumentado de 2.5rem a 3rem */
+    margin-bottom: 1.5rem;
+    text-align: center;
+    grid-column: 1 / -1; /* Ocupa ambas columnas */
+}
+
+.info-motto {
+    font-style: italic;
+    font-size: 1.4rem; /* Aumentado de 1.2rem a 1.4rem */
+    margin-bottom: 0;
+    padding-left: 1rem;
+    border-left: 3px solid;
+    /* Lema en columna izquierda */
+    grid-column: 1;
+    text-align: left;
+    align-self: start;
+    line-height: 1.4;
+}
+
+.info-text {
+    line-height: 1.6;
+    font-size: 1.3rem; /* Aumentado de 1.1rem a 1.3rem */
+    /* Texto en columna derecha */
+    grid-column: 2;
+    text-align: justify;
+}
+
+/* Estilos específicos para cada casa/organización */
+.gryffindor {
+    background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0)), 
+                url('salas/gri.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #fff;
+}
+.info-container-gryffindor {
+    background: rgba(207, 77, 68, 0.43);
+    border-radius: 15px;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+.gryffindor .info-motto {
+    border-left-color: var(--gryffindor-gold);
+    color: var(--gryffindor-gold);
+}
+
+.slytherin {
+    background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0)), 
+                url('salas/sli.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #fff;
+}
+
+.info-container-slytherin {
+    background: rgba(4, 91, 77, 0.43);
+    border-radius: 15px;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+.slytherin .info-motto {
+    border-left-color: var(--slytherin-silver);
+    color: var(--slytherin-silver);
+}
+
+.ravenclaw {
+    background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0)), 
+                url('salas/rave.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #fff;
+}
+.info-container-ravenclaw {
+    background: rgba(30, 83, 162, 0.43);
+    border-radius: 15px;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+.ravenclaw .info-motto {
+    border-left-color: var(--ravenclaw-bronze);
+    color: var(--ravenclaw-bronze);
+}
+
+.hufflepuff {
+    background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0)), 
+                url('salas/huf.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #fff;
+}
+.info-container-hufflepuff {
+    background: rgba(226, 162, 58, 0.43);
+    border-radius: 15px;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+.hufflepuff .info-motto {
+    border-left-color: var(--hufflepuff-black);
+    color: var(--hufflepuff-black);
+}
+
+.death-eaters {
+    background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0)), 
+                url('salas/mor.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #fff;
+}
+
+.info-container-mortifagos {
+    background: rgba(4, 91, 77, 0.43);
+    border-radius: 15px;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+.death-eaters .info-motto {
+    border-left-color: #8B0000;
+    color: #8B0000;
+}
+
+.ministry {
+    background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0)), 
+                url('salas/min.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #fff;
+}
+.info-container-ministry {
+    background: rgba(232, 232, 232, 0.43);
+    border-radius: 15px;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+.ministry .info-motto {
+    border-left-color: #DAA520;
+    color: #DAA520;
+}
+
+/* Sección de animales fantásticos - PANTALLA COMPLETA */
+.creatures-fullscreen-section {
+    height: auto;
+}
+
+.creature-fullscreen {
+    width: 100%;
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.creature-fullscreen::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0));
+    z-index: 1;
+}
+
+.creature-fullscreen-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    width: 90%;
+    text-align: center;
+    color: white;
+}
+
+.creature-fullscreen-info-dragon{
+    background: rgba(113, 168, 193, 0.43);
+    border-radius: 15px;
+    padding: 3rem;
+}
+.creature-fullscreen-info-fenix{
+    background: rgba(203, 86, 40, 0.43);
+    border-radius: 15px;
+    padding: 3rem;
+}
+.creature-fullscreen-info-dementor{
+    background: rgba(87, 115, 121, 0.43);
+    border-radius: 15px;
+    padding: 3rem;
+}
+
+.creature-fullscreen-name {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.creature-fullscreen-description {
+    font-size: 1.4rem;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+/* Fondos específicos para cada criatura */
+#niffler {
+    background-image: url('salas/dragon.jpg');
+}
+
+#thunderbird {
+    background-image: url('salas/fenix.jpeg');
+}
+
+#demiguise {
+    background-image: url('salas/Dementor.jpg');
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .house-card, .external-card {
+        width: 150px;
+        height: 200px;
+    }
+    
+    .info-container,
+    .info-container-gryffindor,
+    .info-container-slytherin,
+    .info-container-ravenclaw,
+    .info-container-hufflepuff,
+    .info-container-mortifagos,
+    .info-container-ministry {
+        flex-direction: column;
+    }
+    
+    .info-logo {
+        min-width: 100%;
+    }
+    
+    /* En móviles, una sola columna y tamaños de fuente más pequeños */
+    .info-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .info-motto,
+    .info-text {
+        grid-column: 1;
+    }
+    
+    .info-title {
+        font-size: 2.5rem;
+    }
+    
+    .info-motto {
+        font-size: 1.2rem;
+    }
+    
+    .info-text {
+        font-size: 1.1rem;
+    }
+    
+    .creature-title {
+        font-size: 2.5rem;
+    }
+    
+    .creature-text {
+        font-size: 1.1rem;
+    }
+    .creature-card {
+        min-width: 100%;
+        height: 400px;
+    }
+    
+    .creature-name {
+        font-size: 1.8rem;
+    }
+    
+    .creature-description {
+        font-size: 1.1rem;
+    }
+}

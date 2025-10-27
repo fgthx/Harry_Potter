@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Blog Harry Potter</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Sección principal con Hogwarts -->
+    <section id="hogwarts" class="hogwarts-section">
+        <div class="houses-container">
+            <div class="house-card" onclick="scrollToSection('gryffindor')">
+                <img src="escudos/grifindor.png" alt="Gryffindor" class="house-image">
+            </div>
+            <div class="house-card" onclick="scrollToSection('slytherin')">
+                <img src="escudos/slytherin.png" alt="Slytherin" class="house-image">
+            </div>
+            <div class="house-card" onclick="scrollToSection('ravenclaw')">
+                <img src="escudos/ravenclaw.png" alt="Ravenclaw" class="house-image">
+            </div>
+            <div class="house-card" onclick="scrollToSection('hufflepuff')">
+                <img src="escudos/hufflepuff.png" alt="Hufflepuff" class="house-image">
+            </div>
+        </div>
+        
+        <!-- Botón oculto -->
+        <div class="hidden-button" onclick="toggleSections()">
+            <span>9 3/4</span>
+        </div>
+    </section>
+    
+    <!-- Sección de organizaciones externas (inicialmente oculta) -->
+    <section id="external" class="external-section">
+        <div class="external-container">
+            <div class="external-card" onclick="scrollToSection('death-eaters')">
+                <img src="escudos/Reliquias-de-la-muerte-simbolo.png" alt="Mortífagos" class="external-image">
+
+            </div>
+            <div class="external-card" onclick="scrollToSection('scamander')">
+                <img src="escudos/scamander.png" alt="Newt Scamander" class="external-image">
+
+            </div>
+            <div class="external-card" onclick="scrollToSection('ministry')">
+                <img src="escudos/Logo_Ministerio_de_Magia.png" alt="Ministerio de Magia" class="external-image">
+
+            </div>
+        </div>
+        
+        <!-- Botón para volver a Hogwarts -->
+        <div class="hidden-button" onclick="toggleSections()">
+            <span>9 3/4</span>
+        </div>
+    </section>
+    
+    <!-- Secciones de información de las casas -->
+    <section id="gryffindor" class="info-section gryffindor">
+        <div class="info-container-gryffindor">
+            <div class="info-logo">
+                <img src="escudos/Filled-Gryffindor.png" alt="Gryffindor">
+            </div>
+            <div class="info-content">
+                <h2 class="info-title">Gryffindor</h2>
+                <div class="info-motto">
+                    "Su audacia, osadía y caballerosidad distinguen a los Gryffindor"
+                </div>
+                <div class="info-text">
+                    <p> Fundada por Godric Gryffindor. Los miembros de Gryffindor son conocidos por su audacia, determinación y su disposición a romper las reglas si es necesario.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="slytherin" class="info-section slytherin">
+        <div class="info-container-slytherin">
+            <div class="info-logo">
+                <img src="escudos/Filled-Slytherin.png" alt="Slytherin">
+            </div>
+            <div class="info-content">
+                <h2 class="info-title">Slytherin</h2>
+                <div class="info-motto">
+                    "Sangre pura siempre.
+                     Nunca hagas trampas, pero siempre gana."
+                </div>
+                <div class="info-text">
+                    <p>Fundada por Salazar Slytherin. Los miembros de Slytherin son conocidos por su ambición, astucia, ingenio y determinación. Son líderes naturales que valoran el estatus y la tradición.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="ravenclaw" class="info-section ravenclaw">
+        <div class="info-container-ravenclaw">
+            <div class="info-logo">
+                <img src="escudos/Filled-Ravenclaw.png" alt="Ravenclaw">
+            </div>
+            <div class="info-content">
+                <h2 class="info-title">Ravenclaw</h2>
+                <div class="info-motto">
+                    "La inteligencia sobre todas las cosas, ¿Qué es la sabiduría sin el ingenio?"
+                </div>
+                <div class="info-text">
+                    <p>Fundada por Rowena Ravenclaw. Los miembros de Ravenclaw se caracterizan por su aguda inteligencia, su curiosidad insaciable, su creatividad y su sabiduría.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="hufflepuff" class="info-section hufflepuff">
+        <div class="info-container-hufflepuff">
+            <div class="info-logo">
+                <img src="escudos/Filled-Hufflepuff.png" alt="Hufflepuff">
+            </div>
+            <div class="info-content">
+                <h2 class="info-title">Hufflepuff</h2>
+                <div class="info-motto">
+                    "Todos juntos y unidos, seremos fuertes y felices."
+                </div>
+                <div class="info-text">
+                    <p>Fundada por Helga Hufflepuff. Los miembros de Hufflepuff son conocidos por su lealtad inquebrantable, su fuerte ética de trabajo, su paciencia y su sentido de la justicia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Secciones de organizaciones externas -->
+    <section id="death-eaters" class="info-section death-eaters">
+        <div class="info-container-mortifagos">
+            <div class="info-logo">
+                <img src="escudos/mortif-carta.png" alt="Mortífagos">
+            </div>
+            <div class="info-content">
+                <h2 class="info-title">Mortífagos</h2>
+                <div class="info-motto">
+                    ""Morsmordre" ("morder a la muerte" o "robarle a la muerte", es el conjuro para invocar la Marca Tenebrosa)."
+                </div>
+                <div class="info-text">
+                    <p>Son un grupo de magos tenebrosos, fundado y dirigido por Lord Voldemort. Se caracterizan por su creencia en la supremacía de la sangre pura, el uso de las Artes Oscuras y su completa falta de piedad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="ministry" class="info-section ministry">
+        <div class="info-container-ministry">
+            <div class="info-logo">
+                <img src="escudos/image.png" alt="Ministerio de Magia">
+            </div>
+            <div class="info-content">
+                <h2 class="info-title">Ministerio de Magia</h2>
+                <div class="info-motto">
+                    ""Protego et Servio" (Protejo y Sirvo). 
+                     La ignorancia de la ley no es excusa."
+                </div>
+                <div class="info-text">
+                    <p>Fundado para gobernar y regular la comunidad mágica británica, y para hacer cumplir el Estatuto Internacional del Secreto Mágico. El Ministerio es la máxima autoridad gubernamental del mundo mágico en Gran Bretaña.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Sección de Scamander (Animales Fantásticos) -->
+<section id="scamander" class="creatures-fullscreen-section">
+    <!-- Tarjeta 1: Niffler -->
+    <div class="creature-fullscreen" id="niffler">
+        <div class="creature-fullscreen-content">
+            <div class="creature-fullscreen-info-dragon">
+                <h2 class="creature-fullscreen-name">Dragon</h2>
+                <p class="creature-fullscreen-description">Los dragones son gigantescos seres muy temibles y destructivos, que tienen la capacidad de volar y expulsar fuego por su boca. Se encuentran alrededor de todo el mundo, sobre todo en zonas europeas y asiáticas. Existen diez especies de dragones de raza pura, entre las que destacan: Colacuerno húngaro, Galés verde común, Hocicorto sueco, Ironbelly ucraniano, Longhorn rumano, Ridgeback noruego y Vipertooth peruano.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Tarjeta 2: Thunderbird -->
+    <div class="creature-fullscreen" id="thunderbird">
+        <div class="creature-fullscreen-content">
+            <div class="creature-fullscreen-info-fenix">
+                <h2 class="creature-fullscreen-name">Fenix</h2>
+                <p class="creature-fullscreen-description">El fénix es una especie de pájaro mágico con el plumaje de color escarlata y dorado. Es un ser inmortal que cada cierto tiempo arde en llamas para después renacer de sus propias cenizas. Sus lágrimas tienen poderes curativos y puede transportar cargas muy pesadas. El más conocido que aparece en la saga es Fawkes, el fénix de Albus Dumbledore.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Tarjeta 3: Demiguise -->
+    <div class="creature-fullscreen" id="demiguise">
+        <div class="creature-fullscreen-content">
+            <div class="creature-fullscreen-info-dementor">
+                <h2 class="creature-fullscreen-name">Dementor</h2>
+                <p class="creature-fullscreen-description">Los dementores son criaturas de gran estatura, sin un rostro definido, cubiertos por una capa de color negro. Cuando están cerca, el entorno se vuelve frío y apagado a su alrededor. Se alimentan de la felicidad y de los recuerdos alegres de las personas, dejando una gran sensación de tristeza. También pueden llegar a absorber el alma mediante el llamado Beso del dementor.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    
+    <script>
+        // Función para alternar entre las secciones de Hogwarts y organizaciones externas
+        function toggleSections() {
+            const hogwartsSection = document.getElementById('hogwarts');
+            const externalSection = document.getElementById('external');
+            
+            if (hogwartsSection.style.display === 'none') {
+                hogwartsSection.style.display = 'flex';
+                externalSection.style.display = 'none';
+            } else {
+                hogwartsSection.style.display = 'none';
+                externalSection.style.display = 'flex';
+            }
+        }
+        
+        // Función para desplazarse a una sección específica
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
